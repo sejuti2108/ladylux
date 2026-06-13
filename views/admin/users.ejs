@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Users - LadyLux</title>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+<header class="admin-navbar">
+    <div class="admin-logo">
+        <img src="/img/logo-name.png" alt="" class="logo2">
+        <i class="fa-solid fa-bars" id="admin-bar" onclick="toggleAdminNav()"></i>
+
+    </div>
+    <nav class="admin-nav">
+        <a href="/api/admin/dashboard"><i class="fa-solid fa-gauge"></i> Dashboard</a>
+        <a href="/api/admin/orders"><i class="fa-solid fa-receipt"></i> Orders</a>
+        <a href="/api/admin/products"><i class="fa-solid fa-box"></i> Products</a>
+        <a href="/api/admin/users" class="active"><i class="fa-solid fa-users"></i> Users</a>
+        <a href="/api/"><i class="fa-solid fa-store"></i> View Store</a>
+        <a href="/api/admin/messages">
+            <i class="fa-solid fa-envelope"></i> Messages
+        </a>
+        <a href="/api/logout"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+    </nav>
+</header>
+
+<div class="admin-container">
+    <h2 class="admin-title">All Users</h2>
+
+    <div class="admin-table-box">
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Verified</th>
+                    <th>Role</th>
+                    <th>Joined</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% users.forEach(user => { %>
+                <tr>
+                    <td>
+                        <i class="fa-solid fa-circle-user" 
+                           style="color:#088178; margin-right:5px;"></i>
+                        <%= user.name %>
+                    </td>
+                    <td><%= user.email %></td>
+                    <td>
+                        <% if(user.isVerified){ %>
+                            <span style="color:green; font-weight:700;">
+                                <i class="fa-solid fa-circle-check"></i> Verified
+                            </span>
+                        <% } else { %>
+                            <span style="color:red; font-weight:700;">
+                                <i class="fa-solid fa-circle-xmark"></i> Not Verified
+                            </span>
+                        <% } %>
+                    </td>
+                    <td>
+                        <% if(user.isAdmin){ %>
+                            <span style="background:#088178; color:white; 
+                                         padding:3px 10px; border-radius:20px; 
+                                         font-size:12px;">
+                                Admin
+                            </span>
+                        <% } else { %>
+                            <span style="background:#f0f0f0; color:#606063; 
+                                         padding:3px 10px; border-radius:20px; 
+                                         font-size:12px;">
+                                Customer
+                            </span>
+                        <% } %>
+                    </td>
+                    <td><%= user._id.getTimestamp().toDateString() %></td>
+                </tr>
+                <% }) %>
+            </tbody>
+        </table>
+    </div>
+</div>
+<script>
+    function toggleAdminNav() {
+        const nav = document.querySelector('.admin-nav')
+        nav.classList.toggle('active')
+    }
+    
+    // Close nav when clicking outside
+    document.addEventListener('click', function(e) {
+        const nav = document.getElementById('admin-nav')
+        const bar = document.getElementById('admin-bar')
+        if (!nav.contains(e.target) && e.target !== bar) {
+            nav.classList.remove('active')
+        }
+    })
+    </script>
+</body>
+</html>

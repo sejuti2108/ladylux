@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Products - LadyLux</title>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+<header class="admin-navbar">
+    <div class="admin-logo">
+        <img src="/img/logo-name.png" alt="" class="logo2">
+        <i class="fa-solid fa-bars" id="admin-bar" onclick="toggleAdminNav()"></i>
+
+    </div>
+    <nav class="admin-nav">
+        <a href="/api/admin/dashboard"><i class="fa-solid fa-gauge"></i> Dashboard</a>
+        <a href="/api/admin/orders"><i class="fa-solid fa-receipt"></i> Orders</a>
+        <a href="/api/admin/products" class="active"><i class="fa-solid fa-box"></i> Products</a>
+        <a href="/api/admin/users"><i class="fa-solid fa-users"></i> Users</a>
+        <a href="/api/"><i class="fa-solid fa-store"></i> View Store</a>
+        <a href="/api/admin/messages">
+            <i class="fa-solid fa-envelope"></i> Messages
+        </a>
+        <a href="/api/logout"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+    </nav>
+</header>
+
+<div class="admin-container">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h2 class="admin-title">All Products</h2>
+        <a href="/api/admin/products/add">
+            <button class="admin-btn" style="padding:10px 20px; font-size:14px;">
+                <i class="fa-solid fa-plus"></i> Add Product
+            </button>
+        </a>
+    </div>
+
+    <div class="admin-table-box">
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>Image</th>
+                    <th>Name</th>
+                    <th>Brand</th>
+                    <th>Price</th>
+                    <th>Rating</th>
+                    <th>Section</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% products.forEach(product => { %>
+                <tr>
+                    <td>
+                        <img src="<%= product.image %>" 
+                            style="width:50px; height:50px; object-fit:cover; border-radius:6px;">
+                    </td>
+                    <td><%= product.name %></td>
+                    <td><%= product.brand %></td>
+                    <td>৳<%= product.price %></td>
+                    <td>⭐ <%= product.rating %></td>
+                    <td>
+                        <span class="section-badge-<%= product.section %>">
+                            <%= product.section %>
+                        </span>
+                    </td>
+                    <td>
+                        <!-- Delete -->
+                        <form action="/api/admin/products/delete/<%= product._id %>" 
+                              method="POST"
+                              onsubmit="return confirm('Delete this product?')">
+                            <button type="submit" class="admin-btn delete">
+                                <i class="fa-solid fa-trash"></i> Delete
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+                <% }) %>
+            </tbody>
+        </table>
+    </div>
+</div>
+<script>
+    function toggleAdminNav() {
+        const nav = document.querySelector('.admin-nav')
+        nav.classList.toggle('active')
+    }
+    
+    // Close nav when clicking outside
+    document.addEventListener('click', function(e) {
+        const nav = document.getElementById('admin-nav')
+        const bar = document.getElementById('admin-bar')
+        if (!nav.contains(e.target) && e.target !== bar) {
+            nav.classList.remove('active')
+        }
+    })
+    </script>
+</body>
+</html>

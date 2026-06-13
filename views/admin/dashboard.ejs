@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard - LadyLux</title>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+<!-- Admin Navbar -->
+<header class="admin-navbar">
+    <div class="admin-logo">
+        <img src="/img/logo-name.png" alt="" class="logo2">
+        <i class="fa-solid fa-bars" id="admin-bar" onclick="toggleAdminNav()"></i>
+
+    </div>
+    <nav class="admin-nav">
+        <a href="/api/admin/dashboard" class="active">
+            <i class="fa-solid fa-gauge"></i> Dashboard
+        </a>
+        <a href="/api/admin/orders">
+            <i class="fa-solid fa-receipt"></i> Orders
+        </a>
+        <a href="/api/admin/products">
+            <i class="fa-solid fa-box"></i> Products
+        </a>
+        <a href="/api/admin/users">
+            <i class="fa-solid fa-users"></i> Users
+        </a>
+        <a href="/api/">
+            <i class="fa-solid fa-store"></i> View Store
+        </a>
+        <a href="/api/admin/messages">
+            <i class="fa-solid fa-envelope"></i> Messages
+        </a>
+        <a href="/api/logout">
+            <i class="fa-solid fa-right-from-bracket"></i> Logout
+        </a>
+    </nav>
+</header>
+
+<div class="admin-container">
+    <h2 class="admin-title">Dashboard</h2>
+
+    <!-- Stats Cards -->
+    <div class="admin-stats">
+        <div class="stat-card">
+            <i class="fa-solid fa-receipt"></i>
+            <div>
+                <h3><%= totalOrders %></h3>
+                <p>Total Orders</p>
+            </div>
+        </div>
+        <div class="stat-card pending">
+            <i class="fa-solid fa-clock"></i>
+            <div>
+                <h3><%= pendingOrders %></h3>
+                <p>Pending Orders</p>
+            </div>
+        </div>
+        <div class="stat-card products">
+            <i class="fa-solid fa-box"></i>
+            <div>
+                <h3><%= totalProducts %></h3>
+                <p>Total Products</p>
+            </div>
+        </div>
+        <div class="stat-card users">
+            <i class="fa-solid fa-users"></i>
+            <div>
+                <h3><%= totalUsers %></h3>
+                <p>Total Users</p>
+            </div>
+        </div>
+         <!-- ✅ Add here -->
+    <div class="stat-card messages">
+        <i class="fa-solid fa-envelope"></i>
+        <div>
+            <h3><%= unreadMessages %></h3>
+            <p>Unread Messages</p>
+        </div>
+    </div>
+    </div>
+
+    <!-- Quick Links -->
+    <div class="admin-quick-links">
+        <a href="/api/admin/orders" class="quick-link">
+            <i class="fa-solid fa-receipt"></i>
+            <span>Manage Orders</span>
+        </a>
+        <a href="/api/admin/products/add" class="quick-link">
+            <i class="fa-solid fa-plus"></i>
+            <span>Add Product</span>
+        </a>
+        <a href="/api/admin/users" class="quick-link">
+            <i class="fa-solid fa-users"></i>
+            <span>View Users</span>
+        </a>
+        <a href="/api/admin/messages" class="quick-link">
+            <i class="fa-solid fa-envelope"></i>
+            <span>View Messages</span>
+        </a>
+    </div>
+</div>
+<script>
+    function toggleAdminNav() {
+        const nav = document.querySelector('.admin-nav')
+        nav.classList.toggle('active')
+    }
+    
+    // Close nav when clicking outside
+    document.addEventListener('click', function(e) {
+        const nav = document.getElementById('admin-nav')
+        const bar = document.getElementById('admin-bar')
+        if (!nav.contains(e.target) && e.target !== bar) {
+            nav.classList.remove('active')
+        }
+    })
+    </script>
+</body>
+
+</html>

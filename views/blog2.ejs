@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Inria+Serif:ital,wght@0,300;1,300;1,400&display=swap" rel="stylesheet">
+    <title>Blog Page</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <!-- Header Section -->
+ <header class="header">
+ <section class="nav-bar">
+         <div class="logo">
+            <!-- <img src="img/logo.png" alt="" class="logo1"  > -->
+        <img src="/img/logo-name.png" alt="" class="logo2" >
+         </div>
+          <div id="search-products" >
+            <input type="text" placeholder="Product"  id="searchInput">
+            <button class="all"><i class="fa-solid fa-magnifying-glass"></i></button>
+            
+        </div>
+        <div id="search-results"></div>
+        <div>
+            <ul id="nav-links">
+                <li><a href="/api/">Home</a></li>
+                <li><a href="/api/shop">Shop</a></li>
+                <li><a href="/api/blog" class="click">Blog</a></li>
+                <li><a href="/api/about">About</a></li>
+                <li><a href="/api/contact">Contact</a></li>
+                <li id="shopping-bag"><a href="/api/cart"><i class="fa fa-shopping-bag" aria-hidden="true"></i></a></li>
+                <a href="#" id="close"><i class="fa-solid fa-xmark"></i></a>
+            </ul>
+
+        </div>
+
+       
+     <div id="login">
+        <% if(user){ %>
+            <span><%= user.name %></span>&nbsp;&nbsp;&nbsp;
+            <a href="/api/logout">Logout</a>
+        <% } else { %>
+            <a href="/api/login">Login</a>
+        <% } %>
+    </div>
+
+    <div id="mobile">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <a href="/api/cart">
+            <i class="fa fa-shopping-bag" aria-hidden="true"></i>
+        </a>
+        <i id="bar" class="fa-solid fa-bars"></i>
+        <% if(user){ %>
+            <span class="login-class"><%= user.name %></span>
+            <a href="/api/logout" class="login-class">Logout</a>
+        <% } else { %>
+            <a href="/api/login" class="login-class">
+                <i class="fa-regular fa-circle-user"></i>
+            </a>
+        <% } %>
+    </div>
+</section>
+
+</header>
+
+
+
+<!-- setion-blog -->
+ <section id="blog">
+    <div class="blog-box">
+        <div class="blog-img">
+            <img src="/img/Banners/b2.png" alt="">
+        </div>
+        <div class="blog-details">
+            <h4>5 Stylish Hijab Styles for Every Occasion</h4>
+            <p>
+                Discover elegant hijab styles suitable for university,
+                work, family gatherings, and special occasions while
+                maintaining comfort and modesty.
+            </p>
+           
+        </div>
+       <h1>13/04</h1>
+    </div>
+ </section>
+<section class="blogs">
+<div class="blog-full-content">
+
+<p>
+The hijab is more than a modest fashion accessory; it is a beautiful
+expression of faith, confidence, and personal style. With countless
+styling options available today, every woman can find a look that
+suits her lifestyle and preferences.
+</p>
+
+<p>
+For university and everyday activities, the simple wrap style remains
+a favorite choice. It is comfortable, easy to wear, and pairs perfectly
+with casual abayas and modest outfits.
+</p>
+
+<p>
+Professional environments often call for a neat and polished appearance.
+A layered hijab style with soft fabrics such as chiffon or jersey creates
+an elegant and sophisticated look suitable for work.
+</p>
+
+<p>
+Family gatherings and celebrations provide opportunities to experiment
+with stylish drapes, subtle accessories, and premium fabrics that add
+a touch of elegance without compromising modesty.
+</p>
+
+<p>
+Whether you prefer simple or fashionable styles, the perfect hijab look
+should make you feel comfortable, confident, and beautiful throughout
+the day.
+</p>
+
+</div>
+  <a href="/api/blog" class="back-btn">← Back To Blog</a>
+</section>
+<!-- Section NewsLetters -->
+<section id="news-letters" class="section-padding1">
+    <div class="newsletter-text">
+        <h3>Sign Up For Newsletters</h3>
+        <p>Get E-mail updates about our lattest shop and <span>special offers</span></p>
+    </div>
+    <div class="newsletter-email">
+        <button class="all"><a href="/api/register" style="text-decoration:none; color:black;">Signup</a></button>
+    </div>
+</section>
+
+
+
+  <!-- Footer -->
+<footer id="footer-home-box" class="section-padding1">
+    <div class="footer-home">
+        <img src="/img/logo-name.png" alt="">
+        <h4>Contact</h4>
+        <p><b>Address:</b>Octroy Mor,Kajla Road,Rajshahi</p>
+        <p><b>Contact:</b>+8801639675133</p>
+        <p><b>Duration:</b>9.00-17.00,Sat-Thur</p>
+        <div class="follow">
+            <h4>Follow Us</h4>
+            <div class="social-icons">
+                <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#"><i class="fa-brands fa-pinterest-p"></i></a>
+                <a href="#"><i class="fa-brands fa-youtube"></i></a>
+            </div>
+        </div>
+    </div>
+    <div class="footer-home">
+        <h4>About</h4>
+        <a href="/api/about">About Us</a>
+        <a href="/api/delivery">Delivery Information</a>
+        <a href="/api/privacypolicy">Privacy Policy</a>
+        <a href="/api/terms">Terms & Conditions</a>
+        <a href="/api/contact">Contact Us</a>
+    </div>
+    <div class="footer-home">
+        <h4>My Account</h4>
+        <a href="/api/register">Sign in</a>
+        <a href="/api/cart">View Cart</a>
+        <a href="/api/orders/my-orders">Track My Order</a>
+        <a href="/api/help">Help</a>
+    </div>
+    <div class="copyright">
+        <p>© 2026 LadyLux. All Rights Reserved.</p>
+    </div>
+</footer>
+
+<script src="/js/style.js"></script>
+</body>
+</html>

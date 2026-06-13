@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Help - LadyLux</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#f8f9fa;
+    color:#333;
+}
+
+/* HEADER */
+header{
+    background:#088178;
+    color:#fff;
+    padding:25px;
+    text-align:center;
+}
+
+header h1{
+    font-size:2rem;
+}
+
+/* CONTENT */
+.container{
+    max-width:900px;
+    margin:40px auto;
+    background:#fff;
+    padding:40px;
+    border-radius:10px;
+    box-shadow:0 0 15px rgba(0,0,0,0.1);
+}
+
+h2{
+    color:#088178;
+    margin-bottom:10px;
+    margin-top:25px;
+}
+
+p{
+    margin-bottom:15px;
+    line-height:1.7;
+}
+
+.help-box{
+    background:#f1f1f1;
+    padding:15px;
+    border-left:4px solid #088178;
+    margin-bottom:15px;
+    border-radius:5px;
+}
+
+/* BUTTON */
+.back-btn{
+    display:block;
+    width:fit-content;
+    margin:30px auto 0;
+    padding:12px 25px;
+    background:#088178;
+    color:#fff;
+    text-decoration:none;
+    border-radius:5px;
+    transition:0.3s;
+}
+
+.back-btn:hover{
+    background:#06665f;
+}
+
+/* FOOTER */
+footer{
+    text-align:center;
+    padding:20px;
+    background:#222;
+    color:#fff;
+    margin-top:40px;
+}
+
+/* TOP BUTTON */
+#topBtn{
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    background:#088178;
+    color:#fff;
+    border:none;
+    width:45px;
+    height:45px;
+    border-radius:50%;
+    display:none;
+    cursor:pointer;
+}
+
+#topBtn:hover{
+    background:#06665f;
+}
+
+@media(max-width:768px){
+    .container{
+        margin:20px;
+        padding:25px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Help & Support</h1>
+</header>
+
+<div class="container">
+
+    <h2>How can we help you?</h2>
+    <p>
+        Welcome to LadyLux Help Center. Here you can find answers to common questions
+        and learn how to use our website.
+    </p>
+
+    <div class="help-box">
+        <b>📦 Order Issues:</b> Go to "My Account → Track Order" to check your order status.
+    </div>
+
+    <div class="help-box">
+        <b>💳 Payment Problem:</b> If payment fails, try again or contact support.
+    </div>
+
+    <div class="help-box">
+        <b>🚚 Shipping:</b> Delivery usually takes 2–5 working days in Bangladesh.
+    </div>
+
+    <div class="help-box">
+        <b>🔄 Return Policy:</b> You can return items within 7 days if unused.
+    </div>
+
+    <div class="help-box">
+        <b>📞 Contact Support:</b> +8801639675133 or support@ladylux.com
+    </div>
+
+    <h2>Still need help?</h2>
+    <p>
+        If you cannot find your answer, feel free to contact our support team anytime.
+        We are always ready to help you.
+    </p>
+
+    <a href="/api/" class="back-btn">Back to Home</a>
+
+</div>
+
+<footer>
+    <p>© 2026 LadyLux. All Rights Reserved.</p>
+</footer>
+
+<button id="topBtn">↑</button>
+
+<script>
+const topBtn = document.getElementById("topBtn");
+
+window.addEventListener("scroll", () => {
+    if(window.scrollY > 300){
+        topBtn.style.display = "block";
+    } else {
+        topBtn.style.display = "none";
+    }
+});
+
+topBtn.addEventListener("click", () => {
+    window.scrollTo({
+        top:0,
+        behavior:"smooth"
+    });
+});
+</script>
+
+</body>
+</html>

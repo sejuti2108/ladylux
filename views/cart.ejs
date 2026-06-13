@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Inria+Serif:ital,wght@0,300;1,300;1,400&display=swap" rel="stylesheet">
+    <title>Cart Page</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <!-- Header Section -->
+    <header class="header">
+        <section class="nav-bar">
+                <div class="logo">
+               <img src="/img/logo-name.png" alt="" class="logo2" >
+                </div>
+                 <div id="search-products" >
+                   <input type="text" placeholder="Product"  id="searchInput">
+                   <button class="all"><i class="fa-solid fa-magnifying-glass"></i></button>
+                   
+               </div>
+               <div id="search-results"></div>
+               <div>
+                   <ul id="nav-links">
+                       <li> <a href="/api/">Home</a></li>
+                       <li><a href="/api/shop" >Shop</a></li>
+                       <li><a href="/api/blog">Blog</a></li>
+                       <li><a href="/api/about">About</a></li>
+                       <li><a href="/api/contact">Contact</a></li>
+                       <li id="shopping-bag"><a  href="/api/cart"  class="click"><i class="fa fa-shopping-bag" aria-hidden="true"></i></a></li>
+                       <a href="#" id="close"><i class="fa-solid fa-xmark"></i></a>
+                   </ul>
+       
+               </div>
+       
+               <div id="login">
+                   <% if(user){ %>
+                       <span><%= user.name %></span>&nbsp;&nbsp;&nbsp;
+                       <a href="/api/logout">Logout</a>
+                   <% } else { %>
+                       <a href="/api/login">Login</a>
+                   <% } %>
+               </div>
+               
+              <div id="mobile">
+                   <i class="fa-solid fa-magnifying-glass"></i>
+                   <a href="/api/cart">
+                       <i class="fa fa-shopping-bag" aria-hidden="true"></i>
+                   </a>
+                   <i id="bar" class="fa-solid fa-bars"></i>
+       
+                   <% if(user){ %>
+                       <span class="login-class"><%= user.name %></span>
+                       <a href="/api/logout" class="login-class">Logout</a>
+                   <% } else { %>
+                       <a href="/api/login" class="login-class">
+                           <i class="fa-regular fa-circle-user"></i>
+                       </a>
+                   <% } %>
+               </div>
+       </section>
+      
+       </header>
+
+
+    <!-- Hero Section -->
+<section id="cart-page-hero" class="cart-banner">
+<h2>#Cart</h2>
+<p>ADD your coupon code & SAVE upto 70%</p>  
+</section>
+
+<section id="cart" class="section-padding1" >
+     <!-- SELECT ALL -->
+     <div class="select-all-row">
+        <input type="checkbox" id="select-all" onclick="toggleAll(this)">
+        <label for="select-all">Select All</label>
+    </div>
+    <form action="/api/orders/checkout-selected" method="POST">
+        <table width="100%">
+          <thead>
+            <tr>
+            <th>Remove</th>
+            <th>Image</th>
+            <th>Product</th>
+            <th>Price</th>
+            <th>Quantity</th>
+            <th>Subtotal</th>
+           </tr>
+          </thead>
+         <tbody id="cart-items">
+
+            <% if(cart.items && cart.items.length > 0){ %>
+
+                <% cart.items.forEach(item => { %>
+                <tr>
+                      <!-- ✅ CHECKBOX -->
+                      <td>
+                        <input 
+                            type="checkbox" 
+                            name="selectedItems" 
+                            value="<%= item.product._id %>" >
+                    </td>
+
+                    <td>
+                        <i class="fa-solid fa-trash" 
+                           onclick="removeItem('<%= item.product._id %>')">
+                        </i>
+                    </td>
+                    <td>
+                        <img src="<%= item.product.image %>" width="70">
+                    </td>
+                    <td><%= item.product.name %></td>
+                    <td>৳<%= item.price %></td>
+                    <td>
+                        <div class="qty-control">
+                            <!-- DECREMENT -->
+                            <button type="button" class="qty-btn"
+                                onclick="updateQuantity('<%= item.product._id %>', <%= item.quantity - 1 %>)">
+                              
+                                −
+                            </button>
+
+                            <!-- QUANTITY -->
+                            <span class="qty-number">
+                                <%= item.quantity %>
+                            </span>
+
+                            <!-- INCREMENT -->
+                            <button type="button" class="qty-btn"
+                                onclick="updateQuantity('<%= item.product._id %>', <%= item.quantity + 1 %>)"
+     >
+                                +
+                            </button>
+                        </div>
+                    </td>
+                    <td>৳<%= item.price * item.quantity %></td>
+                </tr>
+                <% }) %>
+
+            <% } else { %>
+                <tr>
+                    <td colspan="7" style="text-align:center; padding:40px;">
+                        Your cart is empty
+                    </td>
+                </tr>
+            <% } %>
+
+</tbody>
+        </table>
+<!-- Add to Cart -->
+ <section id="cart-add" class="section-padding1">
+    <div id="coupon">
+        <h3>Apply Coupon</h3>   
+   
+    <div>
+        <input type="text" id="coupon-input" placeholder="Enter Your Coupon">
+        <button class="all"  onclick="applyCoupon();">Apply</button>
+    </div>
+     </div>
+   <div id="subtotal">
+    <h3>Cart Totals</h3>
+  <table>
+      <tr>
+
+        <td>Cart Subtotal</td>
+        <td>৳<%=
+            cart.items.reduce((sum, item) => 
+            sum + item.price * item.quantity, 0) 
+        %></td>
+    </tr>
+    <tr>
+        <td>Shipping</td>
+        <td>Free</td>
+    </tr>
+    <tr>
+        <td><strong>Total</strong></td>
+        <td><strong id="total-cell">৳<%=
+            cart.items.reduce((sum, item) => 
+            sum + item.price * item.quantity, 0) 
+        %></strong></td>
+    </tr>
+  </table>
+<button type="submit" class="all">Proceed to checkout</button>
+ </div>
+ </section>
+</form>  
+</section>
+<!-- Section NewsLetters -->
+<section id="news-letters" class="section-padding1" >
+    <div class="newsletter-text">
+        <h3>Sign Up For Newsletters</h3>
+        <p>Get E-mail updates about our lattest shop and <span>special offers</span></p>
+
+    </div>
+    <div class="newsletter-email">
+        <input type="text" placeholder="Enter Your Email Address">
+        <button class="all">Signup</button>
+    </div>
+</section>
+
+
+<footer id="footer-home-box"class="section-padding1">
+
+    <div class="footer-home">
+        <img src="/img/logo-name.png" alt="">
+        <h4>Contact</h4>
+        <p><b>Address:</b>Octroy Mor,Kajla Road,Rajshahi</p>
+        <p><b>Contact:</b>+8801639675133</p>
+        <p><b>Duration:</b>9.00-17.00,Sat-Thur</p>
+        <div class="follow">
+            <h4>Follow Us</h4>
+            <div class="icon">
+            <div class="social-icons">
+  <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+  <a href="#"><i class="fa-brands fa-twitter"></i></a>
+  <a href="#"><i class="fa-brands fa-instagram"></i></a>
+  <a href="#"><i class="fa-brands fa-pinterest-p"></i></a>
+  <a href="#"><i class="fa-brands fa-youtube"></i></a>
+</div>
+
+            </div>
+        </div>
+
+    </div>
+    <div class="footer-home">
+       <h4>About</h4>
+       <a href="/api/about">About Us</a>
+       <a href="/api/delivery">Delivery Information</a>
+       <a href="/api/privacypolicy">Privacy Policy</a>
+       <a href="/api/terms">Terms & Conditions</a>
+       <a href="/api/contact">Contact Us</a>
+        
+
+    </div>
+    <div class="footer-home ">
+        <h4>My Account</h4>
+        <a href="/api/register">Sign in</a>
+<a href="/api/cart">View Cart</a>
+<a href="/api/orders/my-orders">Track My Order</a>
+<a href="/api/help">Help</a>
+        
+       
+
+    </div>
+     <div class="copyright">
+            <p>© 2026 LadyLux. All Rights Reserved.</p>
+        </div>
+</footer>
+
+<script src="/js/style.js"></script>
+<script>
+    // ✅ Toggle all checkboxes
+    function toggleAll(source) {
+        const checkboxes = document.querySelectorAll('input[name="selectedItems"]')
+        checkboxes.forEach(cb => cb.checked = source.checked)
+        updateTotal()
+    }
+    
+    // ✅ Calculate total based on checked items only
+    function updateTotal() {
+        const rows = document.querySelectorAll('#cart-items tr')
+        let total = 0
+    
+        rows.forEach(row => {
+            const checkbox = row.querySelector('input[name="selectedItems"]')
+            if (checkbox && checkbox.checked) {
+                const subtotalCell = row.querySelector('td:last-child')
+                if (subtotalCell) {
+                    const text = subtotalCell.innerText.trim()
+                    const amount = parseInt(text.replace('৳', '').replace(',', ''))
+                    if (!isNaN(amount)) total += amount
+                }
+            }
+        })
+    
+        document.getElementById('total-cell').innerText = '৳' + total
+        document.querySelector('#subtotal table tr:first-child td:last-child').innerText = '৳' + total
+    }
+    
+    // ✅ When individual checkbox changes
+    function onItemCheck() {
+        const checkboxes = document.querySelectorAll('input[name="selectedItems"]')
+        const selectAll = document.getElementById('select-all')
+        const allChecked = Array.from(checkboxes).every(cb => cb.checked)
+        const anyChecked = Array.from(checkboxes).some(cb => cb.checked)
+        selectAll.checked = allChecked
+        selectAll.indeterminate = anyChecked && !allChecked
+        updateTotal()
+    }
+    
+    // ✅ On page load
+    document.addEventListener('DOMContentLoaded', () => {
+        // uncheck all on load
+        const checkboxes = document.querySelectorAll('input[name="selectedItems"]')
+        checkboxes.forEach(cb => {
+            cb.checked = false
+            cb.addEventListener('change', onItemCheck)
+        })
+        document.getElementById('select-all').checked = false
+        // set total to 0
+        document.getElementById('total-cell').innerText = '৳0'
+        document.querySelector('#subtotal table tr:first-child td:last-child').innerText = '৳0'
+    })
+    
+    // ✅ Remove item
+    async function removeItem(productId) {
+        const res = await fetch(`/api/cart/remove/${productId}`, { method: 'DELETE' })
+        const data = await res.json()
+        if (data.success) {
+            const rows = document.querySelectorAll('#cart-items tr')
+            rows.forEach(row => {
+                const checkbox = row.querySelector('input[name="selectedItems"]')
+                if (checkbox && checkbox.value === productId) {
+                    row.remove()
+                }
+            })
+            updateTotal()
+            const remainingRows = document.querySelectorAll('#cart-items tr')
+            if (remainingRows.length === 0) {
+                document.getElementById('cart-items').innerHTML = `
+                    <tr>
+                        <td colspan="7" style="text-align:center; padding:40px;">
+                            Your cart is empty.
+                            <a href="/api/shop">Continue Shopping</a>
+                        </td>
+                    </tr>`
+                document.getElementById('total-cell').innerText = '৳0'
+                document.querySelector('#subtotal table tr:first-child td:last-child').innerText = '৳0'
+            }
+        }
+    }
+    
+    // ✅ Update quantity without page reload
+    async function updateQuantity(productId, newQuantity) {
+        if (newQuantity < 1) {
+            const res = await fetch(`/api/cart/remove/${productId}`, { method: 'DELETE' })
+            const data = await res.json()
+            if (data.success) location.reload()
+            return
+        }
+    
+        await fetch(`/api/cart/update/${productId}`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ quantity: parseInt(newQuantity) })
+        })
+    
+        const rows = document.querySelectorAll('#cart-items tr')
+        rows.forEach(row => {
+            const checkbox = row.querySelector('input[name="selectedItems"]')
+            if (checkbox && checkbox.value === productId) {
+                row.querySelector('.qty-number').innerText = newQuantity
+                const priceText = row.querySelector('td:nth-child(5)').innerText
+                const price = parseInt(priceText.replace('৳', '').replace(',', ''))
+                const newSubtotal = price * newQuantity
+                row.querySelector('td:last-child').innerText = '৳' + newSubtotal
+                const btns = row.querySelectorAll('.qty-btn')
+                btns[0].setAttribute('onclick', `updateQuantity('${productId}', ${newQuantity - 1})`)
+                btns[1].setAttribute('onclick', `updateQuantity('${productId}', ${newQuantity + 1})`)
+            }
+        })
+        updateTotal()
+    }
+    
+    // ✅ Apply coupon
+    async function applyCoupon() {
+        const code = document.getElementById('coupon-input').value.trim()
+        if (!code) return alert("Please enter a coupon code")
+        const res = await fetch('/api/cart/apply-coupon', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ code })
+        })
+        const data = await res.json()
+        if (data.success) {
+            alert(`Coupon applied! ${data.discount}% discount`)
+            location.reload()
+        } else {
+            alert(data.message || "Invalid coupon")
+        }
+    }
+    </script>
+
+    
+  
+</body>
+</html>

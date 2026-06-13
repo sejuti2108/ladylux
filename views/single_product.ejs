@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= product.name %> - LadyLux</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<!-- Header -->
+<header class="nav-bar">
+    <div class="logo">
+        <img src="/img/logo-name.png" alt="" class="logo2">
+    </div>
+    <div id="search-products">
+        <input type="text" placeholder="Product">
+        <button class="all"><i class="fa-solid fa-magnifying-glass"></i></button>
+    </div>
+    <div>
+        <ul id="nav-links">
+            <li><a href="/api/">Home</a></li>
+            <li><a href="/api/shop" class="click">Shop</a></li>
+            <li><a href="/api/blog">Blog</a></li>
+            <li><a href="/api/about">About</a></li>
+            <li><a href="/api/contact">Contact</a></li>
+            <li id="shopping-bag">
+                <a href="/api/cart"><i class="fa fa-shopping-bag"></i></a>
+            </li>
+            <a href="#" id="close"><i class="fa-solid fa-xmark"></i></a>
+        </ul>
+    </div>
+    <div id="login">
+        <% if(user){ %>
+            <span><%= user.name %></span>&nbsp;&nbsp;&nbsp;
+            <a href="/api/logout">Logout</a>
+        <% } else { %>
+            <a href="/api/login">Login</a>
+        <% } %>
+    </div>
+    <div id="mobile">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <a href="/api/cart"><i class="fa fa-shopping-bag"></i></a>
+        <i id="bar" class="fa-solid fa-bars"></i>
+        <% if(user){ %>
+            <span class="login-class"><%= user.name %></span>
+            <a href="/api/logout" class="login-class">Logout</a>
+        <% } else { %>
+            <a href="/api/login" class="login-class">
+                <i class="fa-regular fa-circle-user"></i>
+            </a>
+        <% } %>
+    </div>
+</header>
+
+<!-- Breadcrumb -->
+<div class="breadcrumb">
+    <a href="/api/">Home</a> /
+    <a href="/api/shop">Shop</a> /
+    <span><%= product.name %></span>
+</div>
+
+<!-- Product Details -->
+<section id="product-details" class="section-padding1">
+
+    <!-- Product Image -->
+    <div class="single-pro-img">
+        <img src="<%= product.image %>" alt="<%= product.name %>" id="main-image">
+    </div>
+
+    <!-- Product Info -->
+    <div class="single-pro-details">
+        <h6 class="product-brand"><%= product.brand %></h6>
+        <h3 class="product-name"><%= product.name %></h3>
+
+        <!-- Rating Display -->
+        <div class="product-rating">
+            <%
+            for(let i = 1; i <= 5; i++) {
+                if(i <= Math.floor(product.rating)) { %>
+                    <i class="fa-solid fa-star"></i>
+                <% } else if(product.rating - Math.floor(product.rating) >= 0.5
+                   && i === Math.ceil(product.rating)) { %>
+                    <i class="fa-solid fa-star-half-stroke"></i>
+                <% } else { %>
+                    <i class="fa-regular fa-star"></i>
+                <% } %>
+            <% } %>
+            <span><%= product.rating.toFixed(1) %></span>
+            <span>(<%= product.reviews %> reviews)</span>
+        </div>
+
+        <!-- Price -->
+        <h2 class="product-price">৳<%= product.price.toLocaleString() %></h2>
+
+        <!-- Description -->
+        <% if(product.description){ %>
+        <p class="product-description"><%= product.description %></p>
+        <% } %>
+
+        <hr style="border-color:#e2e9e1; margin:20px 0;">
+
+        <!-- Quantity -->
+        <div class="product-qty">
+            <label>Quantity:</label>
+            <div class="qty-control">
+                <button class="qty-btn" onclick="changeQty(-1)">−</button>
+                <span class="qty-number" id="qty">1</span>
+                <button class="qty-btn" onclick="changeQty(1)">+</button>
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="product-actions">
+            <button class="addtocart-btn" onclick="addToCart('<%= product._id %>')">
+                <i class="fa-solid fa-cart-shopping"></i> Add To Cart
+            </button>
+            <button class="buynow-btn" onclick="buyNow('<%= product._id %>')">
+                <i class="fa-solid fa-bolt"></i> Buy Now
+            </button>
+        </div>
+
+        <!-- Product Meta -->
+        <div class="product-meta">
+            <p><b>Brand:</b> <%= product.brand %></p>
+            <p><b>Category:</b> <%= product.category || 'Other' %></p>
+        </div>
+    </div>
+</section>
+
+
+<!-- Reviews Section -->
+
+<!-- Reviews Section -->
+<section id="reviews-section" class="section-padding1">
+    <div class="reviews-wrapper">
+
+        <!-- LEFT: Form -->
+        <div class="reviews-left">
+            <h2 class="review-title">Share Your Experience</h2>
+
+            <% if(user){ %>
+            <form id="review-form" class="review-form-plain">
+                <label>Rating:</label>
+<div class="star-rating-input">
+    <i class="fa-regular fa-star" data-value="1"></i>
+    <i class="fa-regular fa-star" data-value="2"></i>
+    <i class="fa-regular fa-star" data-value="3"></i>
+    <i class="fa-regular fa-star" data-value="4"></i>
+    <i class="fa-regular fa-star" data-value="5"></i>
+</div>
+<input type="hidden" id="rating" value="">
+
+                <label>Your Review:</label>
+                <textarea id="comment" placeholder="Tell us about your experience..."></textarea>
+
+                <button type="submit">Submit Review</button>
+            </form>
+            <% } else { %>
+                <p class="login-prompt">Please <a href="/api/login">login</a> to leave a review</p>
+            <% } %>
+        </div>
+
+        <!-- RIGHT: Reviews List -->
+        <div class="reviews-right">
+            <h2 class="review-title">Customer Reviews</h2>
+            <div class="reviews-list">
+                <% if(product.userReviews && product.userReviews.length > 0){ %>
+                    <% product.userReviews.forEach(review => { %>
+                    <div class="review-item">
+                        <div class="review-header">
+                            <b><%= review.name %></b>
+                            <span class="review-stars">
+                                <% for(let i = 1; i <= 5; i++) { %>
+                                    <i class="fa-<%= i <= review.rating ? 'solid' : 'regular' %> fa-star"></i>
+                                <% } %>
+                            </span>
+                        </div>
+                        <p><%= review.comment %></p>
+                    </div>
+                    <% }) %>
+                <% } else { %>
+                    <div class="review-item no-reviews-card">
+                        <p class="no-reviews">No reviews yet. Be the first!</p>
+                    </div>
+                <% } %>
+            </div>
+        </div>
+
+    </div>
+</section>
+<!-- Related Products -->
+<section id="spotlight-container" class="section-padding1">
+    <h2>Related Products 🎀</h2>
+    <p>You might also like</p>
+    <div id="products">
+        <% relatedProducts.forEach(p => { %>
+        <div class="item" 
+             onclick="window.location.href='/api/product/<%= p._id %>'">
+            <img src="<%= p.image %>" alt="<%= p.name %>">
+            <div class="item-details">
+                <span><%= p.brand %></span>
+                <h5><%= p.name %></h5>
+                <div class="star-reviews">
+                    <%
+                    for(let i = 1; i <= 5; i++) {
+                        if(i <= Math.floor(p.rating)) { %>
+                            <i class="fa-solid fa-star"></i>
+                        <% } else { %>
+                            <i class="fa-regular fa-star"></i>
+                        <% } %>
+                    <% } %>
+                    <span class="rating"><h6><%= p.rating %></h6></span>
+                    <span class="reviews">(<%= p.reviews %> reviews)</span>
+                </div>
+                <div class="price-cart">
+                    <span>৳<%= p.price %></span>
+                    <button onclick="event.stopPropagation(); addToCart('<%= p._id %>')"
+                        style="background:none; border:none; cursor:pointer;">
+                        <i class="fa-solid fa-cart-shopping cart"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <% }) %>
+    </div>
+</section>
+
+<!-- Newsletter -->
+<section id="news-letters" class="section-padding1">
+    <div class="newsletter-text">
+        <h3>Sign Up For Newsletters</h3>
+        <p>Get E-mail updates about our latest shop and <span>special offers</span></p>
+    </div>
+    <div class="newsletter-email">
+        <input type="text" placeholder="Enter Your Email Address">
+        <button class="all">Signup</button>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer id="footer-home-box" class="section-padding1">
+    <div class="footer-home">
+        <img src="/img/logo-name.png" alt="">
+        <h4>Contact</h4>
+        <p><b>Address:</b> Octroy Mor, Kajla Road, Rajshahi</p>
+        <p><b>Contact:</b> +8801639675133</p>
+        <p><b>Duration:</b> 9.00-17.00, Sat-Thur</p>
+        <div class="follow">
+            <h4>Follow Us</h4>
+            <div class="social-icons">
+                <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#"><i class="fa-brands fa-pinterest-p"></i></a>
+                <a href="#"><i class="fa-brands fa-youtube"></i></a>
+            </div>
+        </div>
+    </div>
+    <div class="footer-home">
+        <h4>About</h4>
+        <a href="/api/about">About Us</a>
+        <a href="/api/delivery">Delivery Information</a>
+        <a href="/api/privacypolicy">Privacy Policy</a>
+        <a href="/api/terms">Terms & Conditions</a>
+        <a href="/api/contact">Contact Us</a>
+    </div>
+    <div class="footer-home">
+        <h4>My Account</h4>
+        <a href="/api/login">Sign in</a>
+        <a href="/api/cart">View Cart</a>
+    
+        <a href="/api/orders/my-orders">Track My Order</a>
+        <a href="/api/help">Help</a>
+    </div>
+    <div class="copyright">
+        <p>© 2026 LadyLux. All Rights Reserved.</p>
+    </div>
+</footer>
+
+<script src="/js/style.js"></script>
+<script>
+// Quantity control
+function changeQty(amount) {
+    const qtyEl = document.getElementById('qty')
+    let qty = parseInt(qtyEl.innerText)
+    qty += amount
+    if (qty < 1) qty = 1
+    qtyEl.innerText = qty
+}
+
+// Add to cart
+async function addToCart(productId) {
+    const quantity = parseInt(document.getElementById('qty').innerText)
+    try {
+        const res = await fetch('/api/cart/add-to-cart', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ productId, quantity })
+        })
+        if (res.status === 401) {
+            alert("Please login first!")
+            window.location.href = '/api/login'
+            return
+        }
+        const data = await res.json()
+        if (data.success) {
+            
+            window.location.href = '/api/cart'
+        } else {
+            alert(data.message || "Failed to add item")
+        }
+    } catch(err) {
+        console.log(err)
+    }
+}
+
+// Buy Now
+async function buyNow(productId) {
+    const quantity = parseInt(document.getElementById('qty').innerText)
+    try {
+        const res = await fetch('/api/orders/buy-now', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ productId, quantity })
+        })
+        if (res.status === 401) {
+            alert("Please login first!")
+            window.location.href = '/api/login'
+            return
+        }
+        const data = await res.json()
+        if (data.success) {
+            window.location.href = '/api/orders/buy-now-checkout'
+        }
+    } catch(err) {
+        console.log(err)
+    }
+}
+//rating
+// Star Rating
+const stars = document.querySelectorAll('.star-rating-input i');
+const ratingInput = document.getElementById('rating');
+
+stars.forEach(star => {
+    star.addEventListener('click', function() {
+        const value = parseInt(this.getAttribute('data-value'));
+        ratingInput.value = value;
+
+        // Update star visuals
+        stars.forEach(s => {
+            const sVal = parseInt(s.getAttribute('data-value'));
+            if (sVal <= value) {
+                s.classList.remove('fa-regular');
+                s.classList.add('fa-solid');
+            } else {
+                s.classList.remove('fa-solid');
+                s.classList.add('fa-regular');
+            }
+        });
+    });
+
+    // Hover effect
+    star.addEventListener('mouseover', function() {
+        const value = parseInt(this.getAttribute('data-value'));
+        stars.forEach(s => {
+            s.classList.toggle('fa-solid', parseInt(s.getAttribute('data-value')) <= value);
+            s.classList.toggle('fa-regular', parseInt(s.getAttribute('data-value')) > value);
+        });
+    });
+
+    // Reset on mouse leave (show selected state)
+    star.addEventListener('mouseleave', function() {
+        const selected = parseInt(ratingInput.value) || 0;
+        stars.forEach(s => {
+            s.classList.toggle('fa-solid', parseInt(s.getAttribute('data-value')) <= selected);
+            s.classList.toggle('fa-regular', parseInt(s.getAttribute('data-value')) > selected);
+        });
+    });
+});
+// Submit Review
+document.getElementById('review-form')?.addEventListener('submit', async(e) => {
+    e.preventDefault()
+
+    const rating = document.getElementById('rating').value
+    const comment = document.getElementById('comment').value.trim()
+
+    if (!rating) return alert('Please select a rating!')
+    if (!comment) return alert('Please write a review!')
+
+    try {
+        const res = await fetch('/api/product/<%= product._id %>/review', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ rating, comment })
+        })
+
+        const data = await res.json()
+
+        if (data.success) {
+            
+            location.reload()
+        } else {
+            alert(data.message || 'Failed to submit review')
+        }
+    } catch(err) {
+        console.log(err)
+    }
+})
+</script>
+
+</body>
+</html>

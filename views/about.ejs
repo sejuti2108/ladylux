@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Inria+Serif:ital,wght@0,300;1,300;1,400&display=swap" rel="stylesheet">
+    <title>About Page</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <!-- Header Section -->
+    <header class="header">
+        <section class="nav-bar">
+                <div class="logo">
+               <img src="/img/logo-name.png" alt="" class="logo2" >
+                </div>
+                 <div id="search-products" >
+                   <input type="text" placeholder="Product"  id="searchInput">
+                   <button class="all"><i class="fa-solid fa-magnifying-glass"></i></button>
+                   
+               </div>
+               <div id="search-results"></div>
+               <div>
+                   <ul id="nav-links">
+                       <li> <a href="/api/" >Home</a></li>
+                       <li><a href="/api/shop" >Shop</a></li>
+                       <li><a href="/api/blog">Blog</a></li>
+                       <li><a href="/api/about" class="click">About</a></li>
+                       <li><a href="/api/contact">Contact</a></li>
+                       <li id="shopping-bag"><a  href="/api/cart"><i class="fa fa-shopping-bag" aria-hidden="true"></i></a></li>
+                       <a href="#" id="close"><i class="fa-solid fa-xmark"></i></a>
+                   </ul>
+       
+               </div>
+       
+               <div id="login">
+                   <% if(user){ %>
+                       <span><%= user.name %></span>&nbsp;&nbsp;&nbsp;
+                       <a href="/api/logout">Logout</a>
+                   <% } else { %>
+                       <a href="/api/login">Login</a>
+                   <% } %>
+               </div>
+               
+              <div id="mobile">
+                   <i class="fa-solid fa-magnifying-glass"></i>
+                   <a href="/api/cart">
+                       <i class="fa fa-shopping-bag" aria-hidden="true"></i>
+                   </a>
+                   <i id="bar" class="fa-solid fa-bars"></i>
+       
+                   <% if(user){ %>
+                       <span class="login-class"><%= user.name %></span>
+                       <a href="/api/logout" class="login-class">Logout</a>
+                   <% } else { %>
+                       <a href="/api/login" class="login-class">
+                           <i class="fa-regular fa-circle-user"></i>
+                       </a>
+                   <% } %>
+               </div>
+       </section>
+      
+       </header>
+
+
+    <!-- Hero Section -->
+<section id="about-page-hero" class="about-banner">
+<h2>#GettoKnowUs</h2>
+<p>Crafting timeless fashion that empowers every woman to shine</p>  
+</section>
+
+<section id="about-box" class="section-padding1">
+
+<img src="/img/about-details.jpeg" alt="">
+    
+    <div>
+        <h2>Who We Are</h2>
+        <p>
+
+LadyLux is a fashion brand dedicated to celebrating modern women through style, comfort, and confidence. Our mission is to provide elegant and affordable clothing that helps every woman express her unique personality. At LadyLux, we carefully design and select pieces that combine timeless fashion with modern trends. From everyday essentials to statement outfits, our collections are made to inspire confidence and beauty. We believe fashion is more than clothing—it is a way to tell your story. With quality fabrics, thoughtful designs, and attention to detail, LadyLux strives to create a shopping experience where every woman feels valued, stylish, and empowered every single day.
+</p>
+<abbr title="">LadyLux empowers modern women with stylish, elegant fashion that inspires confidence and self-expression every day.</abbr>
+<br><br>
+<marquee background-color="#ccc" behavior="scroll" direction="left" scrollamount="5">
+✨ LadyLux – Where Style Meets Confidence Every Day! ✨
+</marquee>
+</div>
+</section>
+
+<!-- Small Description -->
+ <section id="ladylux-details" class="section-padding1" >
+
+    <h2>LadyLux: Redefining Elegance and Confidence in Modern Fashion</h2>
+
+<p>
+Founded in 2026, <strong>LadyLux</strong> emerged as a beacon of style, sophistication, and empowerment for modern women. In an era where fashion is more than just clothing, LadyLux recognized the need to create a brand that celebrates individuality while embracing timeless elegance. From its inception, the mission has been clear: to provide high-quality, stylish, and affordable fashion that empowers every woman to express her unique personality with confidence.
+
+LadyLux’s journey began with a vision to combine comfort with couture. Every collection is thoughtfully designed, ensuring that each piece not only reflects current fashion trends but also offers versatility for everyday wear. Whether it’s a chic office outfit, a casual day ensemble, or a statement evening look, LadyLux ensures that women can navigate their daily lives with grace and self-assurance. The brand understands that fashion is a powerful form of self-expression, and it strives to create clothing that helps women tell their stories without saying a word.
+
+Quality and attention to detail are at the heart of LadyLux. The brand carefully selects premium fabrics, focusing on durability, comfort, and aesthetic appeal. From intricate stitching to thoughtful cuts, every garment is crafted to enhance both style and confidence. LadyLux also believes that fashion should be inclusive, offering a wide range of sizes and designs that cater to diverse body types and tastes. This commitment to inclusivity ensures that every woman can find her perfect fit, feel beautiful, and embrace her individuality.
+
+Beyond clothing, LadyLux is a lifestyle brand that encourages women to embrace confidence in all aspects of life. Through curated collections, seasonal lookbooks, and styling tips, the brand guides its customers to mix and match pieces, experiment with colors, and create looks that are uniquely their own. LadyLux also prioritizes sustainability, making conscious choices in sourcing and production to minimize environmental impact while delivering products that women can cherish for years to come.
+
+Since its establishment in 2026, LadyLux has quickly grown into a symbol of elegance, quality, and empowerment. Its aesthetic appeals not only to fashion-conscious individuals but also to those seeking authenticity and style that aligns with their personal values. Every piece from LadyLux reflects the brand’s dedication to sophistication, creativity, and modernity, making it a trusted name in the world of fashion.
+
+In essence, LadyLux is more than just a clothing brand—it is a celebration of women, their strength, and their individuality. By combining modern trends with timeless elegance, LadyLux empowers women to look and feel their best every day. As the brand continues to evolve, it remains committed to inspiring confidence, promoting self-expression, and redefining what it means to be stylish in the modern world. LadyLux is not just fashion; it is an experience, a statement, and a journey toward embracing beauty, style, and empowerment in every moment.
+</p>
+ </section>
+
+<!-- Feature Section -->
+<section id="features-container" class="section-padding1">
+    <h2>Why Choose LadyLux</h2>
+<div id="features">
+    
+    <div class="feature-box">
+        <img src="/img/features/f1.png" alt="">
+        <h6>Free Shipping</h6>
+    </div>
+    <div class="feature-box">
+        <img src="/img/features/f2.png" alt="">
+        <h6>Online Order</h6>
+    </div>
+    <div class="feature-box">
+        <img src="/img/features/f3.png" alt="">
+        <h6>Save Money</h6>
+    </div>
+    <div class="feature-box">
+        <img src="/img/features/f4.png" alt="">
+        <h6>Promotions</h6>
+    </div>
+    <div class="feature-box">
+        <img src="/img/features/f5.png" alt="">
+        <h6>Happy Sell</h6>
+    </div>
+    <div class="feature-box">
+        <img src="/img/features/f6.png" alt="">
+        <h6>24/7 Support</h6>
+    </div>
+</div>
+</section>
+
+
+<!-- Section NewsLetters -->
+<section id="news-letters" class="section-padding1" class="section-margin1">
+    <div class="newsletter-text">
+        <h3>Sign Up For Newsletters</h3>
+        <p>Get E-mail updates about our lattest shop and <span>special offers</span></p>
+
+    </div>
+    <div class="newsletter-email">
+       
+        <button class="all"><a href="/api/register" style="text-decoration:none; color:black;">Signup</a></button>
+    </div>
+</section>
+
+
+<footer id="footer-home-box"class="section-padding1">
+
+    <div class="footer-home">
+        <img src="/img/logo-name.png" alt="">
+        <h4>Contact</h4>
+        <p><b>Address:</b>Octroy Mor,Kajla Road,Rajshahi</p>
+        <p><b>Contact:</b>+8801639675133</p>
+        <p><b>Duration:</b>9.00-17.00,Sat-Thur</p>
+        <div class="follow">
+            <h4>Follow Us</h4>
+            <div class="icon">
+            <div class="social-icons">
+  <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+  <a href="#"><i class="fa-brands fa-twitter"></i></a>
+  <a href="#"><i class="fa-brands fa-instagram"></i></a>
+  <a href="#"><i class="fa-brands fa-pinterest-p"></i></a>
+  <a href="#"><i class="fa-brands fa-youtube"></i></a>
+</div>
+
+            </div>
+        </div>
+
+    </div>
+    <div class="footer-home">
+       <h4>About</h4>
+       <a href="/api/about">About Us</a>
+       <a href="/api/delivery">Delivery Information</a>
+       <a href="/api/privacypolicy">Privacy Policy</a>
+       <a href="/api/terms">Terms & Conditions</a>
+       <a href="/api/contact">Contact Us</a>
+        
+
+    </div>
+    <div class="footer-home ">
+        <h4>My Account</h4>
+        <a href="/api/register">Sign in</a>
+<a href="/api/cart">View Cart</a>
+<a href="/api/orders/my-orders">Track My Order</a>
+<a href="/api/help">Help</a>
+        
+       
+
+    </div>
+     <div class="copyright">
+            <p>© 2026 LadyLux. All Rights Reserved.</p>
+        </div>
+</footer>
+
+<script src="/style.js"></script>
+  
+</body>
+</html>

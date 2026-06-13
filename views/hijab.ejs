@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Inria+Serif:ital,wght@0,300;1,300;1,400&display=swap" rel="stylesheet">
+    <title>Hijab Page</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<header class="header">
+ <section class="nav-bar">
+     <div class="logo">
+         <img src="/img/logo-name.png" alt="" class="logo2">
+     </div>
+     <div id="search-products">
+         <input type="text" placeholder="Product" id="searchInput">
+         <button class="all"><i class="fa-solid fa-magnifying-glass"></i></button>
+     </div>
+     <div id="search-results"></div>
+     <div>
+         <ul id="nav-links">
+             <li><a href="/api/">Home</a></li>
+             <li><a href="/api/shop">Shop</a></li>
+             <li><a href="/api/blog">Blog</a></li>
+             <li><a href="/api/about">About</a></li>
+             <li><a href="/api/contact">Contact</a></li>
+             <li id="shopping-bag"><a href="/api/cart"><i class="fa fa-shopping-bag" aria-hidden="true"></i></a></li>
+             <a href="#" id="close"><i class="fa-solid fa-xmark"></i></a>
+         </ul>
+     </div>
+
+     <div id="login">
+         <% if(user){ %>
+             <span><%= user.name %></span>&nbsp;&nbsp;&nbsp;
+             <a href="/api/logout">Logout</a>
+         <% } else { %>
+             <a href="/api/login">Login</a>
+         <% } %>
+     </div>
+
+     <div id="mobile">
+         <i class="fa-solid fa-magnifying-glass"></i>
+         <a href="/api/cart">
+             <i class="fa fa-shopping-bag" aria-hidden="true"></i>
+         </a>
+         <i id="bar" class="fa-solid fa-bars"></i>
+         <% if(user){ %>
+             <span class="login-class"><%= user.name %></span>
+             <a href="/api/logout" class="login-class">Logout</a>
+         <% } else { %>
+             <a href="/api/login" class="login-class">
+                 <i class="fa-regular fa-circle-user"></i>
+             </a>
+         <% } %>
+     </div>
+</section>
+
+<section id="category">
+    <a href="/api/shop">All Products</a>
+    <a href="/api/borka">Borka</a>
+    <a href="/api/abaya">Abaya</a>
+    <a href="/api/hijab" class="click">Hijab</a>
+</section>
+</header>
+
+<!-- Hero -->
+<section class="category-hero c4">
+    <h2>#Hijab</h2>
+</section>
+
+<!-- Products -->
+<section id="spotlight-container" class="section-padding1">
+    <div id="products">
+
+        <% if(products.length === 0){ %>
+            <p style="text-align:center; padding:40px;">No Hijab products found.</p>
+        <% } %>
+
+        <% products.forEach(product => { %>
+            <div class="item product" style="cursor:pointer"
+                onclick="window.location.href='/api/product/<%= product._id %>'">
+                <img src="<%= product.image %>" alt="">
+                <div class="item-details">
+                    <span><%= product.brand %></span>
+                    <h5><%= product.name %></h5>
+                    <div class="star-reviews">
+                        <%
+                        for(let i = 1; i <= 5; i++) {
+                            if(i <= Math.floor(product.rating)) { %>
+                                <i class="fa-solid fa-star"></i>
+                            <% } else if(product.rating - Math.floor(product.rating) >= 0.5
+                               && i === Math.ceil(product.rating)) { %>
+                                <i class="fa-solid fa-star-half-stroke"></i>
+                            <% } else { %>
+                                <i class="fa-regular fa-star"></i>
+                            <% } %>
+                        <% } %>
+                        <span class="rating"><h6><%= product.rating.toFixed(1) %></h6></span>
+                        <span class="reviews">(<%= product.reviews %> reviews)</span>
+                    </div>
+                    <div class="price-cart">
+                        <span>৳<%= product.price %></span>
+                        <button onclick="event.stopPropagation(); addToCart('<%= product._id %>')"
+                            style="background:none; border:none; cursor:pointer;">
+                            <i class="fa-solid fa-cart-shopping cart"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        <% }) %>
+
+    </div>
+</section>
+
+<!-- Pagination -->
+<section id="pagination" class="section-padding1">
+    <a href="#">1</a>
+    <a href="#">2</a>
+    <a href="#"><i class="fa-solid fa-arrow-right"></i></a>
+</section>
+
+<!-- Newsletter -->
+<section id="news-letters" class="section-padding1">
+    <div class="newsletter-text">
+        <h3>Sign Up For Newsletters</h3>
+        <p>Get E-mail updates about our lattest shop and <span>special offers</span></p>
+    </div>
+    <div class="newsletter-email">
+        <button class="all"><a href="/api/register" style="text-decoration:none; color:black;">Signup</a></button>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer id="footer-home-box" class="section-padding1">
+    <div class="footer-home">
+        <img src="/img/logo-name.png" alt="">
+        <h4>Contact</h4>
+        <p><b>Address:</b>Octroy Mor,Kajla Road,Rajshahi</p>
+        <p><b>Contact:</b>+8801639675133</p>
+        <p><b>Duration:</b>9.00-17.00,Sat-Thur</p>
+        <div class="follow">
+            <h4>Follow Us</h4>
+            <div class="social-icons">
+                <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#"><i class="fa-brands fa-pinterest-p"></i></a>
+                <a href="#"><i class="fa-brands fa-youtube"></i></a>
+            </div>
+        </div>
+    </div>
+    <div class="footer-home">
+        <h4>About</h4>
+        <a href="/api/about">About Us</a>
+        <a href="#">Delivery Information</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms & Conditions</a>
+        <a href="/api/contact">Contact Us</a>
+    </div>
+    <div class="footer-home">
+        <h4>My Account</h4>
+        <a href="/api/register">Sign in</a>
+        <a href="/api/cart">View Cart</a>
+        <a href="#">My Wishlist</a>
+        <a href="#">Track My Order</a>
+        <a href="#">Help</a>
+    </div>
+    <div class="copyright">
+        <p>© 2026 LadyLux. All Rights Reserved.</p>
+    </div>
+</footer>
+
+<script src="/js/style.js"></script>
+<script>
+    async function addToCart(productId) {
+        try {
+            const res = await fetch('/api/cart/add-to-cart', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ productId })
+            });
+
+            if (res.status === 401) {
+                alert("Please login first!");
+                window.location.href = '/api/login';
+                return;
+            }
+
+            const data = await res.json();
+            if (data.success) {
+                
+                window.location.href = '/api/cart';
+            } else {
+                alert(data.message || "Failed to add item");
+            }
+        } catch(err) {
+            console.log(err);
+        }
+    }
+</script>
+
+</body>
+</html>

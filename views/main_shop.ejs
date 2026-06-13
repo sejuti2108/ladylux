@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Inria+Serif:ital,wght@0,300;1,300;1,400&display=swap" rel="stylesheet">
+    <title>LadyLux Home</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <!-- Header Section -->
+<header class="header">
+ <section class="nav-bar">
+         <div class="logo">
+        <img src="/img/logo-name.png" alt="" class="logo2" >
+         </div>
+          <div id="search-products" >
+            <input type="text" placeholder="Product"  id="searchInput">
+            <button class="all"><i class="fa-solid fa-magnifying-glass"></i></button>
+            
+        </div>
+        <div id="search-results"></div>
+        <div>
+            <ul id="nav-links">
+                <li> <a href="/api/" class="click">Home</a></li>
+                <li><a href="/api/shop" >Shop</a></li>
+                <li><a href="/api/blog">Blog</a></li>
+                <li><a href="/api/about">About</a></li>
+                <li><a href="/api/contact">Contact</a></li>
+                <li id="shopping-bag"><a  href="/api/cart"><i class="fa fa-shopping-bag" aria-hidden="true"></i></a></li>
+                <a href="#" id="close"><i class="fa-solid fa-xmark"></i></a>
+                <!-- category -->
+
+            </ul>
+
+        </div>
+
+        <div id="login">
+            <% if(user){ %>
+                <span><%= user.name %></span>&nbsp;&nbsp;&nbsp;
+                <a href="/api/logout">Logout</a>
+            <% } else { %>
+                <a href="/api/login">Login</a>
+            <% } %>
+        </div>
+        
+       <div id="mobile">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <a href="/api/cart">
+                <i class="fa fa-shopping-bag" aria-hidden="true"></i>
+            </a>
+            <i id="bar" class="fa-solid fa-bars"></i>
+
+            <% if(user){ %>
+                <span class="login-class"><%= user.name %></span>
+                <a href="/api/logout" class="login-class">Logout</a>
+            <% } else { %>
+                <a href="/api/login" class="login-class">
+                    <i class="fa-regular fa-circle-user"></i>
+                </a>
+            <% } %>
+        </div>
+</section>
+<section id="category">
+    <a href="/api/shop">All Products</a>
+    <a href="/api/borka">Borka</a>
+    <a href="/api/abaya">Abaya</a>
+    <a href="/api/hijab">Hijab</a>
+    </section>
+</header>
+
+    <!-- Hero Section -->
+  <section id="hero">
+    <div class="hero-text">
+      <span><h1>Elegance for Every </h1></span>
+      <h1><span>...<span id="womenText"></span></span></h1>
+      <p>Shop fashion,beauty and lifestyle products designed for you.</p>
+      <div class="hero-buttons">
+        <button class="shop-btn"><a href="/api/shop">Shop Now</a></button>
+      </div>
+    </div>
+
+    <div class="hero-image">
+      <p><h1>👗 💄 👜</h1></p>
+    </div>
+  </section>
+
+<!-- Feature Section -->
+<section id="features-container" class="section-padding1">
+    <h2>Why Choose LadyLux</h2>
+<div id="features">
+    
+    <div class="feature-box">
+        <img src="/img/features/f1.png" alt="">
+        <h6>Free Shipping</h6>
+    </div>
+    <div class="feature-box">
+        <img src="/img/features/f2.png" alt="">
+        <h6>Online Order</h6>
+    </div>
+    <div class="feature-box">
+        <img src="/img/features/f3.png" alt="">
+        <h6>Save Money</h6>
+    </div>
+    <div class="feature-box">
+        <img src="/img/features/f4.png" alt="">
+        <h6>Promotions</h6>
+    </div>
+    <div class="feature-box">
+        <img src="/img/features/f5.png" alt="">
+        <h6>Happy Sell</h6>
+    </div>
+    <div class="feature-box">
+        <img src="/img/features/f6.png" alt="">
+        <h6>24/7 Support</h6>
+    </div>
+</div>
+</section>
+<!-- Spotlight Collections -->
+<section id="spotlight-container" class="section-padding1">
+    <h2>Style Spotlight 🎀</h2>
+    <p>Must-have pieces of the moment</p>
+    <div id="products">
+        <% spotlight.forEach(product => { %>
+            <div class="item" style="cursor:pointer"
+                onclick="window.location.href='/api/product/<%= product._id %>'">
+                <img src="<%= product.image %>" alt="">
+                <div class="item-details">
+                    <span><%= product.brand %></span>
+                    <h5><%= product.name %></h5>
+                    <div class="star-reviews">
+                        <%
+                        for(let i = 1; i <= 5; i++) {
+                            if(i <= Math.floor(product.rating)) { %>
+                                <i class="fa-solid fa-star"></i>
+                            <% } else if(product.rating - Math.floor(product.rating) >= 0.5
+                               && i === Math.ceil(product.rating)) { %>
+                                <i class="fa-solid fa-star-half-stroke"></i>
+                            <% } else { %>
+                                <i class="fa-regular fa-star"></i>
+                            <% } %>
+                        <% } %>
+                        <span class="rating"><h6><%= product.rating.toFixed(1) %></h6></span>
+                        <span class="reviews">(<%= product.reviews %> reviews)</span>
+                    </div>
+                    <div class="price-cart">
+                        <span>৳<%= product.price %></span>
+                        <button onclick="event.stopPropagation(); addToCart('<%= product._id %>')"
+                            style="background:none; border:none; cursor:pointer;">
+                            <i class="fa-solid fa-cart-shopping cart"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        <% }) %>
+    </div>
+</section>
+
+<!-- Section Home Banner -->
+<section id="home-banner" class="section-margin1" >
+    <h3>Seasonal Sale</h3>
+<h1>Up to <span>70% Off</span> on Dresses & Accessories</h1>
+<a href="/api/shop"><button class="all">Explore Collection</button></a>
+</section>
+
+<!-- Section New Arrivals -->
+<section id="spotlight-container" class="section-padding1">
+    <h2>New Arrivals for Every Style ✨</h2>
+    <p>Discover the latest trends in clothing, handbags, jewelry and more — everything you need to shine this season.</p>
+    <div id="products">
+        <% arrivals.forEach(product => { %>
+            <div class="item" style="cursor:pointer"
+                onclick="window.location.href='/api/product/<%= product._id %>'">
+                <img src="<%= product.image %>" alt="">
+                <div class="item-details">
+                    <span><%= product.brand %></span>
+                    <h5><%= product.name %></h5>
+                    <div class="star-reviews">
+                        <%
+                        for(let i = 1; i <= 5; i++) {
+                            if(i <= Math.floor(product.rating)) { %>
+                                <i class="fa-solid fa-star"></i>
+                            <% } else if(product.rating - Math.floor(product.rating) >= 0.5
+                               && i === Math.ceil(product.rating)) { %>
+                                <i class="fa-solid fa-star-half-stroke"></i>
+                            <% } else { %>
+                                <i class="fa-regular fa-star"></i>
+                            <% } %>
+                        <% } %>
+                        <span class="rating"><h6><%= product.rating.toFixed(1) %></h6></span>
+                        <span class="reviews">(<%= product.reviews %> reviews)</span>
+                    </div>
+                    <div class="price-cart">
+                        <span>৳<%= product.price %></span>
+                        <button onclick="event.stopPropagation(); addToCart('<%= product._id %>')"
+                            style="background:none; border:none; cursor:pointer;">
+                            <i class="fa-solid fa-cart-shopping cart"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        <% }) %>
+    </div>
+</section>
+
+<!-- Call to action & Text banner  -->
+<section id="Home-banners2" class="section-padding1">
+    <!-- CTA banner -->
+    <section id="CTA-banner" >
+        <div class="CTA-Text">
+            <h4>crazy deals</h4>
+        <h2>buy 1 get 1 <span>free</span></h2>
+        <p>The best classic dress in on sale at LadyLux</p>
+      <a href="/api/about"><button class="all2">Learn More</button></a>  
+        </div>
+        <div class="CTA-Text CTA2">
+            <h4>Spring/Summer</h4>
+        <h2>Upcoming season</h2>
+        <p>The best classic dress in on sale at LadyLux</p>
+        <a href="/api/shop"><button class="all2">Collection</button></a>
+        </div>
+    </section>
+
+
+</section>
+ 
+<!-- Section NewsLetters -->
+<section id="news-letters" class="section-padding1" class="section-margin1">
+    <div class="newsletter-text">
+        <h3>Sign Up For Newsletters</h3>
+        <p>Get E-mail updates about our lattest shop and <span>special offers</span></p>
+    </div>
+    <div class="newsletter-email">
+        <button class="all"><a href="/api/register" style="text-decoration:none; color:black;">Signup</a></button>
+    </div>
+</section>
+
+<footer id="footer-home-box" class="section-padding1">
+    <div class="footer-home">
+        <img src="/img/logo-name.png" alt="">
+        <h4>Contact</h4>
+        <p><b>Address:</b>Octroy Mor,Kajla Road,Rajshahi</p>
+        <p><b>Contact:</b>+8801639675133</p>
+        <p><b>Duration:</b>9.00-17.00,Sat-Thur</p>
+        <div class="follow">
+            <h4>Follow Us</h4>
+            <div class="icon">
+            <div class="social-icons">
+                <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#"><i class="fa-brands fa-pinterest-p"></i></a>
+                <a href="#"><i class="fa-brands fa-youtube"></i></a>
+            </div>
+            </div>
+        </div>
+    </div>
+    <div class="footer-home">
+       <h4>About</h4>
+        <a href="/api/about">About Us</a>
+        <a href="/api/delivery">Delivery Information</a>
+        <a href="/api/privacypolicy">Privacy Policy</a>
+        <a href="/api/terms">Terms & Conditions</a>
+        <a href="/api/contact">Contact Us</a>
+    </div>
+    <div class="footer-home ">
+        <h4>My Account</h4>
+        <a href="/api/register">Sign in</a>
+        <a href="/api/cart">View Cart</a>
+        <a href="/api/orders/my-orders">Track My Order</a>
+        <a href="/api/help">Help</a>
+    </div>
+     <div class="copyright">
+            <p>© 2026 LadyLux. All Rights Reserved.</p>
+        </div>
+</footer>
+
+<script src="/js/style.js"></script>
+<script>
+    async function addToCart(productId) {
+        try {
+            const res = await fetch('/api/cart/add-to-cart', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ productId })
+            });
+            console.log("Response status:", res.status);
+
+            if (res.status === 401) {
+                alert("Please login first!");
+                window.location.href = '/api/login';
+                return;
+            }
+
+            const data = await res.json();
+            console.log("Response data:", data);
+            if (data.success) {
+                
+                window.location.href = '/api/cart';
+            } else {
+                alert(data.message || "Failed to add item");
+            }
+        } catch(err) {
+            console.log(err);
+        }
+    }
+</script>
+  
+</body>
+</html>

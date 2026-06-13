@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Inria+Serif:ital,wght@0,300;1,300;1,400&display=swap" rel="stylesheet">
+    <title>Blog Page</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <!-- Header Section -->
+ <header class="header">
+ <section class="nav-bar">
+         <div class="logo">
+            <!-- <img src="img/logo.png" alt="" class="logo1"  > -->
+        <img src="/img/logo-name.png" alt="" class="logo2" >
+         </div>
+          <div id="search-products" >
+            <input type="text" placeholder="Product"  id="searchInput">
+            <button class="all"><i class="fa-solid fa-magnifying-glass"></i></button>
+            
+        </div>
+        <div id="search-results"></div>
+        <div>
+            <ul id="nav-links">
+                <li><a href="/api/">Home</a></li>
+                <li><a href="/api/shop">Shop</a></li>
+                <li><a href="/api/blog" class="click">Blog</a></li>
+                <li><a href="/api/about">About</a></li>
+                <li><a href="/api/contact">Contact</a></li>
+                <li id="shopping-bag"><a href="/api/cart"><i class="fa fa-shopping-bag" aria-hidden="true"></i></a></li>
+                <a href="#" id="close"><i class="fa-solid fa-xmark"></i></a>
+            </ul>
+
+        </div>
+
+       
+        <div id="login">
+            <% if(user){ %>
+                <span><%= user.name %></span>&nbsp;&nbsp;&nbsp;
+                <a href="/api/logout">Logout</a>
+            <% } else { %>
+                <a href="/api/login">Login</a>
+            <% } %>
+        </div>
+   
+        <div id="mobile">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <a href="/api/cart">
+                <i class="fa fa-shopping-bag" aria-hidden="true"></i>
+            </a>
+            <i id="bar" class="fa-solid fa-bars"></i>
+            <% if(user){ %>
+                <span class="login-class"><%= user.name %></span>
+                <a href="/api/logout" class="login-class">Logout</a>
+            <% } else { %>
+                <a href="/api/login" class="login-class">
+                    <i class="fa-regular fa-circle-user"></i>
+                </a>
+            <% } %>
+        </div>
+</section>
+
+</header>
+<!-- setion-blog -->
+ <section id="blog">
+    <div class="blog-box">
+        <div class="blog-img">
+            <img src="/img/Banners/b4.png" alt="">
+        </div>
+        <div class="blog-details">
+            <h4>Latest Abaya Trends for 2026</h4>
+<p>
+Explore modern abaya designs featuring elegant embroidery,
+flowing silhouettes, and sophisticated color palettes.
+</p>
+           
+        </div>
+        <h1>16/01</h1>
+    </div>
+ </section>
+
+<section class="blogs">
+<div class="blog-full-content">
+
+<p>
+Abaya fashion continues to evolve while maintaining its foundation of
+modesty and elegance. In 2026, designers are introducing creative
+details that blend tradition with modern style.
+</p>
+
+<p>
+Flowing silhouettes remain highly popular because they provide comfort
+and graceful movement. Loose-fitting designs are being enhanced with
+beautiful cuts and refined tailoring.
+</p>
+
+<p>
+Embroidery is another major trend this year. Floral patterns, delicate
+stitching, and subtle embellishments add sophistication without appearing
+overly decorative.
+</p>
+
+<p>
+Earthy tones, soft pastels, and rich neutral colors are becoming more
+common alongside classic black abayas. These shades offer versatility
+while bringing freshness to modest fashion collections.
+</p>
+
+<p>
+The latest trends prove that modest fashion can be both contemporary and
+timeless, allowing women to express their individuality with confidence.
+</p>
+
+</div>
+  <a href="/api/blog" class="back-btn">← Back To Blog</a>
+</section>
+
+
+
+
+
+
+ 
+<!-- Newsletter -->
+<section id="news-letters" class="section-padding1">
+    <div class="newsletter-text">
+        <h3>Sign Up For Newsletters</h3>
+        <p>Get E-mail updates about our lattest shop and <span>special offers</span></p>
+    </div>
+    <div class="newsletter-email">
+        <button class="all"><a href="/api/register" style="text-decoration:none; color:black;">Signup</a></button>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer id="footer-home-box" class="section-padding1">
+    <div class="footer-home">
+        <img src="/img/logo-name.png" alt="">
+        <h4>Contact</h4>
+        <p><b>Address:</b>Octroy Mor,Kajla Road,Rajshahi</p>
+        <p><b>Contact:</b>+8801639675133</p>
+        <p><b>Duration:</b>9.00-17.00,Sat-Thur</p>
+        <div class="follow">
+            <h4>Follow Us</h4>
+            <div class="social-icons">
+                <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#"><i class="fa-brands fa-pinterest-p"></i></a>
+                <a href="#"><i class="fa-brands fa-youtube"></i></a>
+            </div>
+        </div>
+    </div>
+    <div class="footer-home">
+        <h4>About</h4>
+        <a href="/api/about">About Us</a>
+        <a href="/api/delivery">Delivery Information</a>
+        <a href="/api/privacypolicy">Privacy Policy</a>
+        <a href="/api/terms">Terms & Conditions</a>
+        <a href="/api/contact">Contact Us</a>
+    </div>
+    <div class="footer-home">
+        <h4>My Account</h4>
+        <a href="/api/register">Sign in</a>
+        <a href="/api/cart">View Cart</a>
+        <a href="/api/orders/my-orders">Track My Order</a>
+        <a href="/api/help">Help</a>
+    </div>
+    <div class="copyright">
+        <p>© 2026 LadyLux. All Rights Reserved.</p>
+    </div>
+</footer>
+
+
+<script src="/style.js"></script>
+  
+</body>
+</html>

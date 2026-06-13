@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Orders - LadyLux</title>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+<header class="admin-navbar">
+    <div class="admin-logo">
+        <img src="/img/logo-name.png" alt="" class="logo2">
+        <i class="fa-solid fa-bars" id="admin-bar" onclick="toggleAdminNav()"></i>
+    </div>
+    <nav class="admin-nav">
+        <a href="/api/admin/dashboard"><i class="fa-solid fa-gauge"></i> Dashboard</a>
+        <a href="/api/admin/orders" class="active"><i class="fa-solid fa-receipt"></i> Orders</a>
+        <a href="/api/admin/products"><i class="fa-solid fa-box"></i> Products</a>
+        <a href="/api/admin/users"><i class="fa-solid fa-users"></i> Users</a>
+        <a href="/api/admin/messages">
+            <i class="fa-solid fa-envelope"></i> Messages
+        </a>
+        <a href="/api/logout"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+    </nav>
+</header>
+
+<div class="admin-container">
+    <h2 class="admin-title">All Orders</h2>
+
+    <div class="admin-table-box">
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>Order ID</th>
+                    <th>Customer</th>
+                    <th>Total</th>
+                    <th>Payment</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th>Update</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% orders.forEach(order => { %>
+                <tr>
+                    <td><small><%= order._id %></small></td>
+                    <td>
+                        <%= order.user ? order.user.name : 'Unknown' %><br>
+                        <small><%= order.user ? order.user.email : '' %></small>
+                    </td>
+                    <td>৳<%= order.totalPrice %></td>
+                    <td><%= order.paymentMethod === 'cash_on_delivery' ? 'COD' : 'Online' %></td>
+                    <td><%= order.createdAt.toDateString() %></td>
+                    <td>
+                        <span class="status-<%= order.status %>">
+                            <%= order.status.toUpperCase() %>
+                        </span>
+                    </td>
+                    <td>
+                        <form action="/api/admin/orders/<%= order._id %>/status" method="POST">
+                            <select name="status" class="status-select">
+                                <option value="pending" <%= order.status === 'pending' ? 'selected' : '' %>>Pending</option>
+                                <option value="processing" <%= order.status === 'processing' ? 'selected' : '' %>>Processing</option>
+                                <option value="shipped" <%= order.status === 'shipped' ? 'selected' : '' %>>Shipped</option>
+                                <option value="delivered" <%= order.status === 'delivered' ? 'selected' : '' %>>Delivered</option>
+                            </select>
+                            <button type="submit" class="admin-btn">Update</button>
+                        </form>
+                    </td>
+                </tr>
+                <% }) %>
+            </tbody>
+        </table>
+    </div>
+</div>
+<script>
+    function toggleAdminNav() {
+        const nav = document.querySelector('.admin-nav')
+        nav.classList.toggle('active')
+    }
+    
+    // Close nav when clicking outside
+    document.addEventListener('click', function(e) {
+        const nav = document.getElementById('admin-nav')
+        const bar = document.getElementById('admin-bar')
+        if (!nav.contains(e.target) && e.target !== bar) {
+            nav.classList.remove('active')
+        }
+    })
+    </script>
+</body>
+</html>

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Messages - LadyLux Admin</title>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+<header class="admin-navbar">
+    <div class="admin-logo">
+        <img src="/img/logo-name.png" alt="" class="logo2">
+        <i class="fa-solid fa-bars" id="admin-bar" onclick="toggleAdminNav()"></i>
+
+    </div>
+    <nav class="admin-nav">
+        <a href="/api/admin/dashboard"><i class="fa-solid fa-gauge"></i> Dashboard</a>
+        <a href="/api/admin/orders"><i class="fa-solid fa-receipt"></i> Orders</a>
+        <a href="/api/admin/products"><i class="fa-solid fa-box"></i> Products</a>
+        <a href="/api/admin/users"><i class="fa-solid fa-users"></i> Users</a>
+        
+        <a href="/api/"><i class="fa-solid fa-store"></i> View Store</a>
+        <a href="/api/admin/messages" class="active">
+            <i class="fa-solid fa-envelope"></i> Messages
+            <% if(unreadCount > 0){ %>
+                <span class="msg-badge"><%= unreadCount %></span>
+            <% } %>
+        </a>
+        <a href="/api/logout"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+    </nav>
+</header>
+
+<div class="admin-container">
+    <h2 class="admin-title">
+        Messages
+        <% if(unreadCount > 0){ %>
+            <span style="font-size:14px; color:#e00b79;">
+                (<%= unreadCount %> unread)
+            </span>
+        <% } %>
+    </h2>
+
+    <div class="admin-table-box">
+        <% if(messages.length === 0){ %>
+            <div style="text-align:center; padding:40px; color:#606063;">
+                <i class="fa-solid fa-envelope-open" 
+                   style="font-size:50px; color:#f39cc9; display:block; margin-bottom:15px;">
+                </i>
+                <p>No messages yet!</p>
+            </div>
+        <% } else { %>
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>Status</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Subject</th>
+                    <th>Message</th>
+                    <th>Date</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% messages.forEach(msg => { %>
+                <tr style="<%= !msg.isRead ? 'background:#fff9fc;' : '' %>">
+                    <td>
+                        <% if(!msg.isRead){ %>
+                            <span style="color:#e00b79; font-weight:700; font-size:12px;">
+                                <i class="fa-solid fa-circle" style="font-size:8px;"></i> NEW
+                            </span>
+                        <% } else { %>
+                            <span style="color:#606063; font-size:12px;">
+                                <i class="fa-regular fa-circle-check"></i> Read
+                            </span>
+                        <% } %>
+                    </td>
+                    <td><b><%= msg.name %></b></td>
+                    <td><%= msg.email %></td>
+                    <td><%= msg.subject %></td>
+                    <td>
+                        <div style="max-width:200px; overflow:hidden; 
+                                    text-overflow:ellipsis; white-space:nowrap;">
+                            <%= msg.message %>
+                        </div>
+                    </td>
+                    <td><%= msg.createdAt.toDateString() %></td>
+                    <td>
+                        <div style="display:flex; gap:5px; flex-wrap:wrap;">
+                            <!-- View full message -->
+                            <button class="admin-btn"
+                            data-name="<%= msg.name %>"
+                            data-email="<%= msg.email %>"
+                            data-subject="<%= msg.subject %>"
+                            data-message="<%= msg.message %>"
+                            data-date="<%= msg.createdAt.toDateString() %>"
+                            onclick="viewMessage(this)">
+                                <i class="fa-solid fa-eye"></i> View
+                            </button>
+
+                            <!-- Mark as read -->
+                            <% if(!msg.isRead){ %>
+                            <form action="/api/admin/messages/<%= msg._id %>/read" 
+                                  method="POST">
+                                <button type="submit" class="admin-btn"
+                                    style="background:#088178;">
+                                    <i class="fa-solid fa-check"></i> Read
+                                </button>
+                            </form>
+                            <% } %>
+
+                            <!-- Delete -->
+                            <form action="/api/admin/messages/<%= msg._id %>/delete" 
+                                  method="POST"
+                                  onsubmit="return confirm('Delete this message?')">
+                                <button type="submit" class="admin-btn delete">
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+                <% }) %>
+            </tbody>
+        </table>
+        <% } %>
+    </div>
+</div>
+
+<!-- Message Modal -->
+<div id="msg-modal" style="display:none; position:fixed; top:0; left:0;
+     width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:9999;
+     justify-content:center; align-items:center;">
+    <div style="background:white; border-radius:10px; padding:30px;
+                max-width:600px; width:90%; box-shadow:0px 7px 15px #B2BEB5;
+                position:relative;">
+        <button onclick="closeModal()"
+            style="position:absolute; top:15px; right:15px; background:none;
+                   border:none; font-size:20px; cursor:pointer; color:#606063;">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+        <h3 style="color:#088178; border-bottom:2px solid #f39cc9; 
+                   padding-bottom:10px; margin-bottom:20px;">
+            Message Details
+        </h3>
+        <p><b>From:</b> <span id="modal-name"></span></p>
+        <p><b>Email:</b> <span id="modal-email"></span></p>
+        <p><b>Subject:</b> <span id="modal-subject"></span></p>
+        <p><b>Date:</b> <span id="modal-date"></span></p>
+        <hr style="border-color:#e2e9e1; margin:15px 0;">
+        <p><b>Message:</b></p>
+        <p id="modal-message" style="background:#f9f9f9; padding:15px;
+           border-radius:5px; color:#606063; line-height:1.8;">
+        </p>
+    </div>
+</div>
+
+<script>
+function viewMessage(btn) {
+    document.getElementById('modal-name').innerText = btn.dataset.name
+    document.getElementById('modal-email').innerText = btn.dataset.email
+    document.getElementById('modal-subject').innerText = btn.dataset.subject
+    document.getElementById('modal-message').innerText = btn.dataset.message
+    document.getElementById('modal-date').innerText = btn.dataset.date
+    document.getElementById('msg-modal').style.display = 'flex'
+}
+
+function closeModal() {
+    document.getElementById('msg-modal').style.display = 'none'
+}
+
+// close modal when clicking outside
+document.getElementById('msg-modal').addEventListener('click', function(e) {
+    if (e.target === this) closeModal()
+})
+</script>
+<script>
+    function toggleAdminNav() {
+        const nav = document.querySelector('.admin-nav')
+        nav.classList.toggle('active')
+    }
+    
+    // Close nav when clicking outside
+    document.addEventListener('click', function(e) {
+        const nav = document.getElementById('admin-nav')
+        const bar = document.getElementById('admin-bar')
+        if (!nav.contains(e.target) && e.target !== bar) {
+            nav.classList.remove('active')
+        }
+    })
+    </script>
+</body>
+</html>
